@@ -1,5 +1,6 @@
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.orm import validates
+
 db = SQLAlchemy()
 
 class Exercise(db.Model):
@@ -9,6 +10,9 @@ class Exercise(db.Model):
     name = db.Column(db.String, nullable=False)
     category = db.Column(db.String)
     equipment_needed = db.Column(db.Boolean, default=False)
+
+    workout_exercises = db.relationship('WorkoutExercise', back_populates='exercise', cascade='all, delete-orphan')
+    workouts = db.relationship('Workout', secondary='workout_exercises', back_populates='exercises', viewonly=True)
 
     def __repr__(self):
         return f'<Exercise id={self.id} name="{self.name}" category="{self.category}">'
@@ -20,6 +24,9 @@ class Workout(db.Model):
     date = db.Column(db.Date, nullable=False)
     duration_minutes = db.Column(db.Integer)
     notes = db.Column(db.Text)
+
+    workout_exercises = db.relationship('WorkoutExercise', back_populates='workout', cascade='all, delete-orphan')
+    exercises = db.relationship('Exercise', secondary='workout_exercises', back_populates='workouts', viewonly=True)
 
     def __repr__(self):
         return f'<Workout id={self.id} date={self.date} duration_minutes={self.duration_minutes}>'
@@ -34,9 +41,8 @@ class WorkoutExercise(db.Model):
     sets = db.Column(db.Integer)
     duration_seconds = db.Column(db.Integer)
 
-    # Relationships to enable easy cross-referencing
-    workout = db.relationship('Workout', backref=db.backref('workout_exercises', cascade='all, delete-orphan'))
-    exercise = db.relationship('Exercise', backref=db.backref('workout_exercises', cascade='all, delete-orphan'))
+    workout = db.relationship('Workout', back_populates='workout_exercises')
+    exercise = db.relationship('Exercise', back_populates='workout_exercises')
 
     def __repr__(self):
         return f'<WorkoutExercise id={self.id} workout_id={self.workout_id} exercise_id={self.exercise_id}>'
