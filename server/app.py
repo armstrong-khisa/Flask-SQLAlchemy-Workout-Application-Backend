@@ -101,6 +101,5 @@ def add_exercise_to_workout(workout_id, exercise_id):
     db.session.commit()
 
     return make_response(workout_exercise_schema.dump(workout_exercise), 201)
-
 if __name__ == '__main__':
     app.run(port=5555, debug=True)
