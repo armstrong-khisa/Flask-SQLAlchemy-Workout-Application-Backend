@@ -49,7 +49,6 @@ def delete_workout(id):
 
     return make_response({"message": "Workout deleted"}, 200)
 
-
 @app.route('/exercises', methods=['GET'])
 def get_exercises():
     exercises = Exercise.query.all()
