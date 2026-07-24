@@ -53,7 +53,6 @@ def delete_workout(id):
 def get_exercises():
     exercises = Exercise.query.all()
     return make_response(exercises_schema.dump(exercises), 200)
-
 @app.route('/exercises/<int:id>', methods=['GET'])
 def get_exercise(id):
     exercise = Exercise.query.get(id)
@@ -62,7 +61,6 @@ def get_exercise(id):
         return make_response({"error": "Exercise not found"}, 404)
 
     return make_response(exercise_schema.dump(exercise), 200)
-
 
 @app.route('/exercises', methods=['POST'])
 def create_exercise():
