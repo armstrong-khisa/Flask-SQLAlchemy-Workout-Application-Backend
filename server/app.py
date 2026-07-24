@@ -54,7 +54,6 @@ def get_exercises():
     exercises = Exercise.query.all()
     return make_response(exercises_schema.dump(exercises), 200)
 
-
 @app.route('/exercises/<int:id>', methods=['GET'])
 def get_exercise(id):
     exercise = Exercise.query.get(id)
