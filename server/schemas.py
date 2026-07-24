@@ -1,6 +1,6 @@
 from marshmallow_sqlalchemy import SQLAlchemyAutoSchema
-from marshmallow import fields
-from models import db, Exercise, Workout, WorkoutExercise
+from marshmallow import fields, validate
+from models import Exercise, Workout, WorkoutExercise
 
 
 class WorkoutExerciseSchema(SQLAlchemyAutoSchema):
@@ -9,6 +9,10 @@ class WorkoutExerciseSchema(SQLAlchemyAutoSchema):
         include_relationships = True
         load_instance = True
 
+    reps = fields.Integer(validate=validate.Range(min=1))
+    sets = fields.Integer(validate=validate.Range(min=1))
+    duration_seconds = fields.Integer(validate=validate.Range(min=1))
+
 
 class ExerciseSchema(SQLAlchemyAutoSchema):
     class Meta:
@@ -16,7 +20,20 @@ class ExerciseSchema(SQLAlchemyAutoSchema):
         include_relationships = True
         load_instance = True
 
-    workout_exercises = fields.Nested(WorkoutExerciseSchema, many=True)
+    name = fields.String(
+        required=True,
+        validate=validate.Length(min=1)
+    )
+
+    category = fields.String(
+        required=True,
+        validate=validate.Length(min=1)
+    )
+
+    workout_exercises = fields.Nested(
+        WorkoutExerciseSchema,
+        many=True
+    )
 
 
 class WorkoutSchema(SQLAlchemyAutoSchema):
@@ -25,8 +42,22 @@ class WorkoutSchema(SQLAlchemyAutoSchema):
         include_relationships = True
         load_instance = True
 
-    workout_exercises = fields.Nested(WorkoutExerciseSchema, many=True)
-    exercises = fields.Nested(ExerciseSchema, many=True)
+    date = fields.Date(required=True)
+
+    duration_minutes = fields.Integer(
+        required=True,
+        validate=validate.Range(min=1)
+    )
+
+    workout_exercises = fields.Nested(
+        WorkoutExerciseSchema,
+        many=True
+    )
+
+    exercises = fields.Nested(
+        ExerciseSchema,
+        many=True
+    )
 
 
 exercise_schema = ExerciseSchema()
