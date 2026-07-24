@@ -20,11 +20,11 @@ def get_workouts():
 @app.route('/workouts/<int:id>', methods=['GET'])
 def get_workout(id):
     workout = Workout.query.get(id)
+
     if not workout:
         return make_response({"error": "Workout not found"}, 404)
 
     return make_response(workout_schema.dump(workout), 200)
-
 
 @app.route('/workouts', methods=['POST'])
 def create_workout():
