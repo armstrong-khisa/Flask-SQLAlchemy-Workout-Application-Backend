@@ -37,7 +37,6 @@ def create_workout():
 
     return make_response(workout_schema.dump(workout), 201)
 
-
 @app.route('/workouts/<int:id>', methods=['DELETE'])
 def delete_workout(id):
     workout = Workout.query.get(id)
