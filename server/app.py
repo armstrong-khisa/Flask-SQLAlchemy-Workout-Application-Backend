@@ -73,7 +73,6 @@ def create_exercise():
 
     return make_response(exercise_schema.dump(exercise), 201)
 
-
 @app.route('/exercises/<int:id>', methods=['DELETE'])
 def delete_exercise(id):
     exercise = Exercise.query.get(id)
