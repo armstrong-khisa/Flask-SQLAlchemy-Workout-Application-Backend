@@ -1,6 +1,6 @@
 from marshmallow_sqlalchemy import SQLAlchemyAutoSchema
 from marshmallow import fields, validate
-from models import Exercise, Workout, WorkoutExercise
+from models import db, Exercise, Workout, WorkoutExercise
 
 
 class WorkoutExerciseSchema(SQLAlchemyAutoSchema):
@@ -8,6 +8,7 @@ class WorkoutExerciseSchema(SQLAlchemyAutoSchema):
         model = WorkoutExercise
         include_relationships = True
         load_instance = True
+        sqla_session = db.session
 
     reps = fields.Integer(validate=validate.Range(min=1))
     sets = fields.Integer(validate=validate.Range(min=1))
@@ -19,6 +20,7 @@ class ExerciseSchema(SQLAlchemyAutoSchema):
         model = Exercise
         include_relationships = True
         load_instance = True
+        sqla_session = db.session
 
     name = fields.String(
         required=True,
@@ -41,6 +43,7 @@ class WorkoutSchema(SQLAlchemyAutoSchema):
         model = Workout
         include_relationships = True
         load_instance = True
+        sqla_session = db.session
 
     date = fields.Date(required=True)
 
