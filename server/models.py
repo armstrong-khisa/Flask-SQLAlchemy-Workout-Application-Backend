@@ -12,3 +12,14 @@ class Exercise(db.Model):
 
     def __repr__(self):
         return f'<Exercise id={self.id} name="{self.name}" category="{self.category}">'
+
+class Workout(db.Model):
+    __tablename__ = 'workouts'
+
+    id = db.Column(db.Integer, primary_key=True)
+    date = db.Column(db.Date, nullable=False)
+    duration_minutes = db.Column(db.Integer)
+    notes = db.Column(db.Text)
+
+    def __repr__(self):
+        return f'<Workout id={self.id} date={self.date} duration_minutes={self.duration_minutes}>'
