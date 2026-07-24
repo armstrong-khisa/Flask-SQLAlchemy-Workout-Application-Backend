@@ -85,7 +85,6 @@ def delete_exercise(id):
 
     return make_response({"message": "Exercise deleted"}, 200)
 
-
 @app.route('/workouts/<int:workout_id>/exercises/<int:exercise_id>/workout_exercises', methods=['POST'])
 def add_exercise_to_workout(workout_id, exercise_id):
     data = request.get_json()
