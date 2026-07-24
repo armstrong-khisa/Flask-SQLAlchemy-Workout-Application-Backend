@@ -2,4 +2,13 @@ from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy.orm import validates
 db = SQLAlchemy()
 
-# Define Models here
+class Exercise(db.Model):
+    __tablename__ = 'exercises'
+
+    id = db.Column(db.Integer, primary_key=True)
+    name = db.Column(db.String, nullable=False)
+    category = db.Column(db.String)
+    equipment_needed = db.Column(db.Boolean, default=False)
+
+    def __repr__(self):
+        return f'<Exercise id={self.id} name="{self.name}" category="{self.category}">'
